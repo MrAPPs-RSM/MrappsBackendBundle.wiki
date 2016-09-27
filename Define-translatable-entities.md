@@ -13,7 +13,12 @@ Add this relation to the entity "ENTITY_NAME".
 ```php
 use Mrapps\BackendBundle\Entity\TranslatedEntity;
 
-class ENTITY_NAME extends TranslatedEntity
+/**
+ * @ORM\Table(name="ENTITY_NAME_lang")
+ * @ORM\Entity()
+ */
+class ENTITY_NAME
+    extends TranslatedEntity
 {
     /**
      * @ORM\OneToMany(targetEntity="ENTITY_NAMELang", mappedBy="padre")
