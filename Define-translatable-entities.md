@@ -13,10 +13,6 @@ Add this relation to the entity "ENTITY_NAME".
 ```php
 use Mrapps\BackendBundle\Entity\TranslatedEntity;
 
-/**
- * @ORM\Table(name="ENTITY_NAME_lang")
- * @ORM\Entity()
- */
 class ENTITY_NAME
     extends TranslatedEntity
 {
@@ -30,7 +26,14 @@ class ENTITY_NAME
 ## Define translation class
 
 ```php
+use Mrapps\BackendBundle\Entity\LanguageBase;
+
+/**
+ * @ORM\Table(name="ENTITY_NAME_lang")
+ * @ORM\Entity()
+ */
 class ENTITY_NAMELang
+    extends LanguageBase;
 {
     /**
      * @ORM\ManyToOne(targetEntity="ENTITY_NAME", inversedBy="traduzioni")
