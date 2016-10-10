@@ -68,7 +68,21 @@ class CategoryController
      *      icon="icon-layers"
      * )
      */
-    public function newAction(Request $request);
+    public function newAction(Request $request)
+    {
+        return $this->forward('MrappsBackendBundle:Default:__new', [
+            'confirmSave'    => false,
+            'create'         => false,
+            'edit'           => true,
+            'fields'         => $this->buildSimpleForm(),
+            'linkBreadcrumb' => $this->breadcrumb,
+            'linkEdit'       => $this->generateUrl('app_backend_categorie_edit'),
+            'linkNew'        => $this->generateUrl('app_backend_categorie_new'),
+            'linkSave'       => $this->generateUrl('app_backend_categorie_save'),
+            'request'        => $request,
+            'title'          => $this->pageTitle,
+        ]);
+    }
 ```
 
 ## List all categories
@@ -86,7 +100,22 @@ class CategoryController
      *      icon="icon-layers"
      * )
      */
-    public function listAction(Request $request);
+    public function listAction(Request $request)
+    {
+        return $this->forward('MrappsBackendBundle:Default:__list', array(
+            'defaultFilter'   => $this->defaultFilter,
+            'defaultSorting'  => $this->defaultSorting,
+            'linkAction'      => null,
+            'linkBreadcrumb'  => $this->breadcrumb,
+            'linkData'        => $this->generateUrl('app_backend_categorie_data'),
+            'linkDelete'      => $this->generateUrl('app_backend_categorie_delete'),
+            'linkEdit'        => $this->generateUrl('app_backend_categorie_edit'),
+            'linkNew'         => null,
+            'request'         => $request,
+            'tableColumns'    => $this->tableColumns,
+            'title'           => $this->pageTitle,
+        ));
+    }
 ```
 
 ## Save action
@@ -116,7 +145,30 @@ class CategoryController
      * @Route("/edit/{id}", name="app_backend_categorie_edit")
      * @Method({"GET"})
      */
-    public function editAction(Request $request, $id = null);
+    public function editAction(
+        Request $request,
+        $id = null
+    ) {
+        $category = $this->getDoctrine()
+            ->getManager()
+            ->getRepository('ErbozetaBundle:Category')
+            ->findOneBy([
+                'id' => $id,
+            ]);
+
+        return $this->forward('MrappsBackendBundle:Default:__new', [
+            'confirmSave'    => false,
+            'create'         => false,
+            'edit'           => true,
+            'fields'         => $this->buildSimpleForm($category),
+            'linkBreadcrumb' => $this->breadcrumb,
+            'linkEdit'       => null,
+            'linkNew'        => $this->generateUrl('app_backend_categorie_new'),
+            'linkSave'       => $this->generateUrl('app_backend_categorie_save'),
+            'request'        => $request,
+            'title'          => $this->pageTitle,
+        ]);
+    }
 ```
 
 ## Show item
