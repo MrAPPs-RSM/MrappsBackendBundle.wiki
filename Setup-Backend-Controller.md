@@ -1,59 +1,101 @@
-## Introduzione
+# Setup Backend Controller
 
-Per ogni Entity che è da esporre attraverso il pannello admin è necessario creare il relativo Controller.
-
-```php
-class BackendEntityController extends BaseBackendController
-{
-```
-è possibile specificare a livello di classe o a livello di metodo un'annotation per mostrare la rotta nel menu del backend:
+## Category example
 
 ```php
+<?php
+
+namespace ErbozetaBundle\Controller;
+
+use ErbozetaBundle\Entity\Category;
+use ErbozetaBundle\Entity\CategoryLang;
+use Mrapps\BackendBundle\Annotation\Sidebar;
+use Mrapps\BackendBundle\Classes\Utils as BackendUtils;
+use Mrapps\BackendBundle\Controller\BaseBackendController;
+use Mrapps\BackendBundle\Entity\TranslatedEntity;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+
 /**
- * @Route("panel/entity")
- * @Sidebar("reference_name", label="entity_label", visible=true, weight=2)
+ * @Route("{_locale}/panel/category")
+ * @Sidebar("categorie", label="Categorie", visible=true)
  */
-```
+class CategoryController
+    extends BaseBackendController
+{
+    private $pageTitle = 'Manage Categories';
 
-al posto di "reference_name" specificare un nome univoco per identificare la voce di menu, in label specificare il testo da mostrare nel menu laterale, weight serve per determinare la posizione della voce nel menu, in più c'è un parametro opzionale "parent" che può essere usato per innestare il menu in un sottoalbero.
+    private $tableColumns = [[
+        'title'           => 'ID',
+        'type'            => 'id',
+        'name'            => 'id',
+        'filterable'      => false,
+        'sortable'        => false,
+        'visible'         => true,
+    ],...];
 
-Es:
+    private $defaultSorting = [
+        'id' => 'asc'
+    ];
 
-```php
-/**
-  * @Route("/treeview", name="app_backend_categorie_treeview")
-  * @Method({"GET"})
-  * @Sidebar("treeview_categorie", label="Vista ad albero", parent="categorie", visible=true, weight=2)
-  */
-public function treeviewAction(Request $request) {
-```
+    private $defaultFilter  = [];
 
-MrappsBackendBundle include i layout per il rendering di form (creazione/modifica) e per gli elenchi.
-Tramite il metodo forward è possibile richiamarli passando gli opportuni parametri.
+    private $breadcrumb = [
+        'type' => 'url',
+        'url'  => 'asda'
+    ];
 
-## Creazione / Modifica
+    /**
+     * @Route("/new", name="app_backend_categorie_new")
+     * @Method({"GET"})
+     * @Sidebar(
+     *      "new_categorie",
+     *      label="Crea Categorie",
+     *      parent="categorie",
+     *      visible=true,
+     *      weight=3,
+     *      icon="icon-layers"
+     * )
+     */
+    public function newAction(Request $request);
 
-```php
-return $this->forward('MrappsBackendBundle:Default:__new', array(
-    'request' => $request, //Symfony Request
-    'title' => $pageTitle, // Titolo della pagina
-    'fields'  => $fields, //campi con cui comporre il form
-    'linkSave' => $this->generateUrl('save_route'), //rotta per la gestione del salvataggio
-    'linkEdit' => $this->generateUrl('entity_edit'), //rotta per l'editing (generalmente è il metodo stesso)
-    'create' => false, //indica se è in creazione
-    'edit' => true, //indica se è in edit
-    'linkBreadcrumb' => ['type' => 'url', 'url' => $breadcrumb], 
-    'linkNew' => null, // nel caso si voglia mostrare il pulsante crea direttamente in editing
-    'confirmSave' => true, //richiesta di conferma tramite alert in caso affermativo
-));
-```
+    /**
+     * @Route("/list", name="app_backend_categorie_list")
+     * @Method({"GET"})
+     * @Sidebar(
+     *      "list_categorie",
+     *      label="Elenco Categorie",
+     *      parent="categorie",
+     *      visible=true,
+     *      weight=3,
+     *      icon="icon-layers"
+     * )
+     */
+    public function listAction(Request $request);
 
-Esempi di fields:
+    /**
+     * @Route("/save", name="app_backend_categorie_save")
+     * @Method({"POST"})
+     */
+    public function saveAction(Request $request);
 
-```php
-[
-['type' => 'hidden', 'name' => 'id', 'value' => $id], //necessario per l'edit
-['title' => 'Testo', 'type' => 'text', 'name' => 'nome', 'required' => true, 'value' => 'testo'],
-['title' => 'Immagine', 'type' => 'image', 'name' => 'image', 'required' => false, 'value' => 'url_immagine'],
-]
-```
+    /**
+     * @Route("/delete", name="app_backend_categorie_delete")
+     * @Method({"DELETE"})
+     */
+    public function removeAction(Request $request, $id = null);
+
+    /**
+     * @Route("/edit/{id}", name="app_backend_categorie_edit")
+     * @Method({"GET"})
+     */
+    public function editAction(Request $request, $id = null);
+
+    /**
+     * @Route("/data", name="app_backend_categorie_data")
+     * @Method({"GET"})
+     */
+    public function dataAction(Request $request);
+}
