@@ -29,7 +29,7 @@ class CategoryController
 
 ## attributes
 
-``php
+```php
     private $pageTitle = 'Manage Categories';
 
     private $tableColumns = [[
@@ -127,4 +127,10 @@ class CategoryController
      * @Method({"GET"})
      */
     public function dataAction(Request $request);
+```
+
+## End of class
+
+```php
 }
+```
