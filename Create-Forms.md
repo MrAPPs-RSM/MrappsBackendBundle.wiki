@@ -28,6 +28,7 @@
 - TimeField
 - TreeField
 - UrlField
+- DetailsField
 
 ## Example
 
