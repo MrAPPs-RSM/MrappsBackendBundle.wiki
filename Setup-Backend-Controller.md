@@ -178,7 +178,33 @@ class CategoryController
      * @Route("/data", name="app_backend_categorie_data")
      * @Method({"GET"})
      */
-    public function dataAction(Request $request);
+    public function dataAction(Request $request){
+
+    $filters = !empty($request->get('filters')) ? $request->get('filters') : [];
+    $sorting = !empty($request->get('sorting')) ? $request->get('sorting') : [];
+
+    $count = $this->get("mrapps.backend.entities_provider")
+            ->setPrimaryEntityName('Bundle:Entity', 'e')
+            ->setFilters($filters, 'e')
+            ->setSorting($sorting, 'e')
+            ->countResults();
+
+
+    $jsonResponse = $this->get("mrapps.backend.entities_provider")
+            ->setLimit($request->get('count'))
+            ->setPage($request->get('page'))
+            ->getResult();
+
+    return new JsonResponse(
+            [
+                "success" => true,
+                "data" => [
+                    "total" => $count,
+                    "result" => $jsonResponse,
+                ]
+            ]
+     );
+}
 ```
 
 ## End of class
