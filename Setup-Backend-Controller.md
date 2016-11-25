@@ -190,10 +190,12 @@ class CategoryController
             ->countResults();
 
 
-    $jsonResponse = $this->get("mrapps.backend.entities_provider")
+    $data = $this->get("mrapps.backend.entities_provider")
             ->setLimit($request->get('count'))
             ->setPage($request->get('page'))
             ->getResult();
+
+    ...
 
     return new JsonResponse(
             [
