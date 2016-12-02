@@ -180,7 +180,7 @@ class CategoryController
      */
     public function dataAction(Request $request){
 
-    $filters = !empty($request->get('filters')) ? $request->get('filters') : [];
+    $filters = !empty($request->get('filter')) ? $request->get('filter') : [];
     $sorting = !empty($request->get('sorting')) ? $request->get('sorting') : [];
 
     $count = $this->get("mrapps.backend.entities_provider")
